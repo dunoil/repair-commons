@@ -81,17 +81,11 @@ Then, with your own key: open AI model settings, choose hosted Otari, paste a ke
 
 ## Deploy to GitHub Pages
 
-1. Create a public repo for the entry (owner step, not done in this build). Suggested name: `repair-commons`.
-2. Before deploy, swap the local partner URLs for the production URLs, in `repair_triage.hocon` (`tools` and `link_labels`) and in `repair-commons/agent-manifest.json` (`allowed_peers`):
-   - `http://localhost:8081/parts_library` becomes `https://dunoil.github.io/repair-commons/parts/parts_library`
-   - `http://[::1]:8083/repair_booking` becomes `https://dunoil.github.io/repair-commons/booking/repair_booking`
-   - `allowed_peers` becomes `["https://dunoil.github.io"]`
-   Also update `bridge/bridge-actions.js` CALLERS in `parts/` and `booking/` if the production origin changes: they already list `https://dunoil.github.io`.
-3. Rebuild all three networks with the build script, so the generated files carry the production URLs.
-4. Publish the `repair-commons/` folder as the Pages site (repo root, or a `docs/` folder, or a `gh-pages` branch). The site URL is then `https://dunoil.github.io/repair-commons/`, with Parts at `.../parts/` and Booking at `.../booking/`.
-5. Serve the public agent files with `Access-Control-Allow-Origin: *` (GitHub Pages does this for static files by default for the usual case; verify with `curl -I` on `agent-manifest.json` after deploy). Use HTTPS.
-6. Re-run the `check_partner.mjs` commands against the production URLs, and test the full assistant live with a low limit Otari key.
-7. Add the site to the spec repo list of Agentic Websites with a pull request to `docs/agentic_websites.md` (optional, encouraged by the challenge).
+Deployed 18 Dec 2026 with Duan approval. Live site: https://dunoil.github.io/repair-commons/ with Parts at https://dunoil.github.io/repair-commons/parts/ and Booking at https://dunoil.github.io/repair-commons/booking/. Public repo: https://github.com/dunoil/repair-commons, Pages serves the repo root of the main branch, and `.nojekyll` keeps the `.well-known/` files reachable.
+
+Production partner URLs are in `repair_triage.hocon` (`tools` and `link_labels`) and `allowed_peers` in `agent-manifest.json` is `["https://dunoil.github.io"]`. The runtime copies were updated to the current reference runtime on 18 Dec 2026, and each agent lists its `website_*` tools in its `tools`, as the current build script requires. After any change to a `.hocon` or a manifest, rebuild all three networks, commit, and push. Pages redeploys on its own.
+
+Verified 18 Dec 2026: every public URL answers 200, `agent-manifest.json` sends `Access-Control-Allow-Origin: *`, both partner checks pass against the live URLs, the conformance file check passes on the live URL, and the full conformance check including the page check passes on the same bundle served locally. The live page check could not run from the build machine, whose network resolves public names to a proxy address the check refuses. See the conformance logs in the project folder.
 
 ## Limits, known
 
