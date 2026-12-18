@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "parts_library",
+        "parts_assistant"
+      ],
+      "front_man": "parts_assistant",
+      "network": "parts_library",
+      "url": "parts_library"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

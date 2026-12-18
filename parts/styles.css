@@ -1,0 +1,73 @@
+/* Repair Commons styles. Plain CSS, no framework, no external fonts. */
+* { box-sizing: border-box; }
+body { margin: 0; font: 16px/1.55 system-ui, sans-serif; color: #1f2328; background: #f6f8f7; }
+header { background: #14532d; color: #fff; padding: 16px 20px; display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; justify-content: space-between; }
+header .brand { color: #fff; font-weight: 800; font-size: 1.25em; text-decoration: none; }
+header nav a { color: #dcfce7; margin-left: 16px; text-decoration: none; }
+header nav a:hover { text-decoration: underline; }
+main { max-width: 960px; margin: 0 auto; padding: 20px; }
+h1 { font-size: 1.9em; margin: 8px 0; }
+h2 { margin-top: 36px; }
+.eyebrow { color: #166534; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; font-size: 0.85em; }
+.note { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 10px 12px; }
+.safety { background: #fef2f2; border: 1px solid #fecaca; border-radius: 8px; padding: 10px 12px; }
+.card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.card { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 14px; }
+.card h3 { margin: 0 0 6px; }
+.card p { margin: 4px 0; }
+.panel { background: #fff; border: 1px solid #d0d7de; border-radius: 10px; padding: 16px; margin-top: 12px; }
+form label { display: block; font-weight: 600; margin: 10px 0 4px; }
+form input, form select, form textarea { width: 100%; padding: 9px 10px; border: 1px solid #9aa5b1; border-radius: 6px; font: inherit; background: #fff; }
+.field-row { display: flex; gap: 12px; flex-wrap: wrap; }
+.field-row .field { flex: 1; min-width: 140px; }
+button { background: #14532d; color: #fff; border: 0; border-radius: 6px; padding: 10px 16px; font: inherit; font-weight: 600; cursor: pointer; margin-top: 12px; }
+button.secondary { background: #fff; color: #14532d; border: 1px solid #14532d; }
+button:hover { filter: brightness(1.12); }
+table { width: 100%; border-collapse: collapse; background: #fff; margin-top: 12px; }
+th, td { border: 1px solid #d0d7de; padding: 8px; text-align: left; vertical-align: top; }
+th { background: #dcfce7; }
+ul.results { list-style: none; padding: 0; }
+ul.results li { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 10px 12px; margin-top: 8px; }
+.confirmation { background: #dcfce7; border: 1px solid #86efac; border-radius: 8px; padding: 12px; margin-top: 12px; }
+.sample-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sample-row button { margin-top: 0; }
+.demo-chat { background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 10px; padding: 14px; margin-top: 16px; }
+.demo-chat .answer { background: #fff; border: 1px solid #d0d7de; border-radius: 8px; padding: 12px; margin-top: 10px; white-space: pre-wrap; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+footer { max-width: 960px; margin: 0 auto; padding: 20px; color: #59636e; }
+/* Assistant layout. Copied from the skill template and set to the site palette. */
+.assistant { margin-top: 48px; }
+#agent-app { --ns-font: system-ui, sans-serif; --ns-bg: #ffffff; --ns-fg: #1f2328; --ns-primary: #14532d; --ns-accent: #0e7490; --ns-border: #d0d7de; --ns-panelbg: #ffffff; --ns-msgbg: #f6f8fa; --ns-muted: #59636e; }
+.assistant-panels { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 16px; margin-top: 16px; }
+#agent-app.ns-composed-app [data-ns-slot="chat"] { height: 720px; }
+#agent-app .ns-chat { background: var(--ns-bg); }
+#agent-app input[type="checkbox"], #agent-app input[type="radio"] { width: auto; }
+#agent-app .ns-header { flex-wrap: wrap; }
+#agent-app .ns-settings-body label { margin: 4px 0; font-weight: 400; }
+#agent-app .ns-w-label { font-family: inherit; }
+#agent-app .ns-widget label { margin: 0; }
+#agent-app .ns-w-radio label, #agent-app .ns-w-multi label, #agent-app .ns-w-toggle { font-weight: 400; }
+#agent-app .ns-w-toggle { font-size: 13px; }
+#agent-app button { margin: 0; }
+#agent-app .ns-w-choice { color: var(--ns-fg); }
+#agent-app .ns-devtoggle:not(.on):hover, #agent-app .ns-modal-close:hover { background: transparent; }
+#agent-app .ns-w-choice:disabled:hover { background: #fafbfc; }
+#agent-app .ns-consent { background: #fffbeb; }
+#agent-app .ns-msgs:has(.ns-consent-actions) > .ns-turn-status { display: none; }
+#agent-app .ns-msg { overflow-wrap: break-word; }
+#agent-app .ns-consent-actions { flex-wrap: wrap; }
+#agent-app .ns-consent-actions button { white-space: nowrap; }
+body > dialog h2 { margin: 0 0 12px; font: 700 1.25em system-ui, sans-serif; }
+body > dialog button { margin-right: 8px; }
+.assistant-review { max-width: 640px; width: 85%; max-height: 85vh; overflow: auto; border: 1px solid #888; border-radius: 12px; padding: 24px; font: 16px system-ui, sans-serif; }
+.assistant-review dl { display: grid; grid-template-columns: fit-content(40%) 1fr; gap: 4px 16px; margin: 12px 0; }
+.assistant-review dt { font-weight: 600; }
+.assistant-review dd { margin: 0; overflow-wrap: anywhere; }
+.assistant-review details { margin: 12px 0; }
+.assistant-review pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-review .assistant-decline { background: transparent; color: inherit; border: 1px solid currentColor; }
+@media (max-width: 760px) {
+  .assistant-panels { grid-template-columns: 1fr; }
+  .assistant-review dl { grid-template-columns: 1fr; gap: 0; }
+  .assistant-review dd { margin-bottom: 8px; }
+}

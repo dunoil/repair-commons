@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "repair_triage",
+        "repair_assistant"
+      ],
+      "front_man": "repair_assistant",
+      "network": "repair_triage",
+      "url": "repair_triage"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}

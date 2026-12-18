@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Repair Commons: diagnose a broken household appliance, check spare parts and prices, and book a demo repair visit. Three agentic sites that call each other in your browser.">
+    <title>Repair Commons: Repair Triage</title>
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="styles.css">
+    <script type="module" src="script.js"></script>
+    <script type="module" src="site.js"></script>
+  </head>
+  <body>
+    <header>
+      <a class="brand" href="index.html">Repair Commons</a>
+      <nav aria-label="Main navigation">
+        <a href="#appliances">Appliances</a>
+        <a href="#diagnose">Diagnose</a>
+        <a href="#parts">Parts</a>
+        <a href="#booking">Book a repair</a>
+        <a href="parts/">Parts Library</a>
+        <a href="booking/">Repair Booking</a>
+        <a href="#assistant">Ask us</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro" aria-labelledby="welcome">
+        <p class="eyebrow">Repair Triage</p>
+        <h1 id="welcome">What is broken? Start with the symptom.</h1>
+        <p>Repair Commons helps you work out what is wrong with a household appliance, what part it may need, what a repair may cost, and when a repair visit can happen. Three small sites work together: this triage site, the <a href="parts/">Parts Library</a>, and <a href="booking/">Repair Booking</a>. Their assistants can call each other in your browser, after you agree.</p>
+        <p class="note">Demo site: diagnoses, parts, prices, and bookings are demo data. No real repair is booked, no part is shipped, and no payment is taken.</p>
+        <p class="safety">Safety first: unplug the appliance before any check. If you smell burning, see sparks, or water touches live parts, stop and call a local technician.</p>
+      </section>
+
+      <section id="appliances" aria-labelledby="appliances-heading">
+        <h2 id="appliances-heading">Appliances we cover</h2>
+        <p>Six common household appliances, with the symptoms we can diagnose.</p>
+        <div id="appliance-list" class="card-grid"></div>
+        <noscript><p>Please turn on JavaScript to see the appliances and use the forms, or use the assistant below.</p></noscript>
+      </section>
+
+      <section id="diagnose" aria-labelledby="diagnose-heading">
+        <h2 id="diagnose-heading">Diagnose it</h2>
+        <form id="diagnosis-form" novalidate>
+          <label for="diag-appliance">Appliance</label>
+          <select id="diag-appliance" name="diag-appliance" required>
+            <option value="">Choose an appliance</option>
+          </select>
+          <label for="diag-symptom">What is wrong?</label>
+          <input id="diag-symptom" name="diag-symptom" type="text" maxlength="300" placeholder="For example: no power, hums but does not spin, water leaks" required>
+          <button type="submit">Diagnose</button>
+        </form>
+        <div id="diagnosis-result" class="panel" hidden></div>
+      </section>
+
+      <section id="parts" aria-labelledby="parts-heading">
+        <h2 id="parts-heading">Spare parts and prices</h2>
+        <p>Every part below is also in the <a href="parts/">Parts Library</a>, where its own assistant can answer questions about stock and compatibility.</p>
+        <table>
+          <thead><tr><th>Part</th><th>Fits</th><th>Price</th><th>Stock</th><th>Note</th></tr></thead>
+          <tbody id="parts-body"></tbody>
+        </table>
+      </section>
+
+      <section id="booking" aria-labelledby="booking-heading">
+        <h2 id="booking-heading">Book a demo repair</h2>
+        <p>Service fee $15 per visit. Labour $25 to $45, plus the part if one is needed. You confirm before anything is booked.</p>
+        <form id="booking-form" novalidate>
+          <label for="book-appliance">Appliance</label>
+          <select id="book-appliance" name="book-appliance" required>
+            <option value="">Choose an appliance</option>
+          </select>
+          <label for="book-fault">Fault</label>
+          <input id="book-fault" name="book-fault" type="text" maxlength="200" placeholder="For example: blades jammed" required>
+          <div class="field-row">
+            <div class="field">
+              <label for="book-date">Date</label>
+              <input id="book-date" name="book-date" type="date" required>
+            </div>
+            <div class="field">
+              <label for="book-time">Time slot</label>
+              <select id="book-time" name="book-time" required>
+                <option value="09:00">09:00</option>
+                <option value="11:00">11:00</option>
+                <option value="14:00">14:00</option>
+                <option value="16:00">16:00</option>
+              </select>
+            </div>
+          </div>
+          <label for="book-name">Contact name</label>
+          <input id="book-name" name="book-name" type="text" maxlength="80" placeholder="Your name" required>
+          <button type="submit">Book this demo repair</button>
+        </form>
+        <div id="booking-confirmation" class="confirmation" hidden></div>
+      </section>
+
+      <section id="manage" aria-labelledby="manage-heading">
+        <h2 id="manage-heading">Find my booking</h2>
+        <p>Enter your booking code and the contact name used at booking.</p>
+        <form id="lookup-form" novalidate>
+          <div class="field-row">
+            <div class="field">
+              <label for="lookup-code">Booking code</label>
+              <input id="lookup-code" name="lookup-code" maxlength="12" placeholder="RC-XXXX" required>
+            </div>
+            <div class="field">
+              <label for="lookup-name">Contact name</label>
+              <input id="lookup-name" name="lookup-name" maxlength="80" required>
+            </div>
+          </div>
+          <button type="submit">Find booking</button>
+        </form>
+        <div id="lookup-result" class="panel" hidden></div>
+      </section>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <h2 id="assistant-heading">Ask Repair Commons</h2>
+        <p>Our assistant can diagnose a broken appliance, check part prices and stock, give a repair estimate, and book a demo repair for you. It can also ask the Parts Library and Repair Booking assistants, after you agree on the card it shows.</p>
+        <p class="assistant-note">Your messages and this page's data go to the LLM provider you choose in the settings below. You confirm anything that cannot be undone before it happens.</p>
+        <p id="assistant-status" role="status">Connecting the assistant. If this message stays, the assistant could not load. You can still use the page directly.</p>
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-tools">
+            <div data-ns-slot="agents"></div>
+            <details class="assistant-settings">
+              <summary>AI model settings</summary>
+              <div data-ns-slot="settings"></div>
+            </details>
+          </div>
+          <div data-ns-slot="chat"></div>
+        </div>
+        <div id="demo-chat" class="demo-chat" hidden></div>
+      </section>
+
+      <section id="peers" aria-labelledby="peers-heading">
+        <h2 id="peers-heading">The three sites</h2>
+        <p><strong>Repair Triage</strong> (this page) diagnoses the fault. <strong><a href="parts/">Parts Library</a></strong> answers whether a spare part is in stock, its price, and which models it fits. <strong><a href="booking/">Repair Booking</a></strong> fills and confirms a demo repair booking. Each site publishes its own agent network as a public JSON file, runs it in your browser, and uses your own LLM key. No server and no account are needed.</p>
+        <p id="contact">Repair Commons demo site. No phone line and no email: this is a demo.</p>
+      </section>
+      <p id="status" class="visually-hidden" role="status" aria-live="polite"></p>
+    </main>
+    <footer>
+      <p>Repair Commons. Demo only. No real repair is booked, no part is shipped, and no payment is taken. Built for the Open Agentic Web Challenge, MVP Profile 0.3.</p>
+    </footer>
+  </body>
+</html>

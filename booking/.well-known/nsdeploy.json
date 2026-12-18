@@ -1,0 +1,18 @@
+{
+  "exports": [
+    {
+      "aliases": [
+        "repair_booking",
+        "booking_assistant"
+      ],
+      "front_man": "booking_assistant",
+      "network": "repair_booking",
+      "url": "repair_booking"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  },
+  "protocol": "nsdeploy-link/v1"
+}
